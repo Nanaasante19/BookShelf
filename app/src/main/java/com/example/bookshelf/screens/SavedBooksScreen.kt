@@ -9,6 +9,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.bookshelf.viewmodel.BookViewModel
+import coil.compose.AsyncImage
 
 @Composable
 fun SavedBooksScreen(viewModel: BookViewModel) {
@@ -44,6 +45,18 @@ fun SavedBooksScreen(viewModel: BookViewModel) {
                         Column(
                             modifier = Modifier.padding(16.dp)
                         ) {
+                            // Displays the saved book cover when available
+                            if (book.coverUrl != null) {
+                                AsyncImage(
+                                    model = book.coverUrl,
+                                    contentDescription = "Cover of ${book.title}",
+                                    modifier = Modifier
+                                        .width(100.dp)
+                                        .height(150.dp)
+                                )
+
+                                Spacer(modifier = Modifier.height(8.dp))
+                            }
                             Text(
                                 text = book.title,
                                 style = MaterialTheme.typography.titleLarge

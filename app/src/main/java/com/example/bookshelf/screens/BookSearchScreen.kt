@@ -9,6 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.bookshelf.viewmodel.BookViewModel
 import com.example.bookshelf.data.Book
+import coil.compose.AsyncImage
 
 // Displays the online book search screen
 @Composable
@@ -73,6 +74,19 @@ fun BookSearchScreen(viewModel: BookViewModel) {
                     Column(
                         modifier = Modifier.padding(16.dp)
                     ) {
+
+                        // Displays the book cover when available
+                        if (book.coverId != null) {
+                            AsyncImage(
+                                model = "https://covers.openlibrary.org/b/id/${book.coverId}-M.jpg",
+                                contentDescription = "Cover of ${book.title}",
+                                modifier = Modifier
+                                    .width(100.dp)
+                                    .height(150.dp)
+                            )
+
+                            Spacer(modifier = Modifier.height(8.dp))
+                        }
                         Text(
                             text = book.title,
                             style = MaterialTheme.typography.titleLarge
